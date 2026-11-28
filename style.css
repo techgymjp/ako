@@ -139,3 +139,8 @@ body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
 body.has-banner .overlay{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 /* スマホの軽い設定：光の仕上げの代わりに周辺減光だけCSSで */
 body.lite #fx{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+
+/* Web版：Android アプリ版へのリンク */
+.store{margin:10px 0 0}
+.store a{display:inline-block;color:#e8dcc4;font-size:14px;text-decoration:none;border:1px solid rgba(216,178,90,.6);border-radius:4px;padding:7px 16px;letter-spacing:.04em}
+.store a:hover{background:rgba(216,178,90,.15)}
