@@ -1,0 +1,78 @@
+{
+  "_note": "スクリーンショットの見出し（1枚1文）と、フィーチャーグラフィックに入れるタイトル。title は Google Play に登録済みの各言語のタイトルと同じにすること。変えたら node scripts/store-images.js で作り直す。",
+  "ja-JP": {
+    "title": "忠臣蔵 赤穂浪士の討ち入り｜侍チャンバラ剣戟",
+    "tagline": "指でなぞって斬る3D剣戟アクション",
+    "caps": ["雪の夜、吉良邸へ討ち入り", "指でなぞって、斬る", "赤く光ったら、返せ", "名だたる剣客と一騎打ち", "狙うは吉良ただ一人", "夜明けまでに本懐を遂げよ"]
+  },
+  "en-US": {
+    "title": "47 Ronin: Samurai Sword Action",
+    "tagline": "Swipe-to-slash 3D samurai action",
+    "caps": ["Raid Kira's mansion on a snowy night", "Swipe to slash", "Red blade? Counter it!", "Duel legendary swordsmen", "Your only target: Kira", "Avenge your lord before dawn"]
+  },
+  "es-419": {
+    "title": "47 Ronin: Acción de Espadas Samurái",
+    "tagline": "Acción samurái en 3D: desliza para cortar",
+    "caps": ["Asalta la mansión de Kira en una noche nevada", "Desliza para cortar", "¿Espada roja? ¡Contraataca!", "Enfréntate a espadachines legendarios", "Tu único objetivo: Kira", "Venga a tu señor antes del amanecer"]
+  },
+  "pt-BR": {
+    "title": "47 Ronin: Ação de Espada Samurai",
+    "tagline": "Ação samurai em 3D: deslize para cortar",
+    "caps": ["Invada a mansão de Kira numa noite de neve", "Deslize para cortar", "Lâmina vermelha? Contra-ataque!", "Enfrente espadachins lendários", "Seu único alvo: Kira", "Vingue seu senhor antes do amanhecer"]
+  },
+  "de-DE": {
+    "title": "47 Ronin: Samurai-Schwertkampf",
+    "tagline": "3D-Samurai-Action: Wischen zum Zuschlagen",
+    "caps": ["Stürme Kiras Anwesen in einer Schneenacht", "Wischen zum Zuschlagen", "Rote Klinge? Konter!", "Duelliere legendäre Schwertkämpfer", "Dein einziges Ziel: Kira", "Räche deinen Herrn vor dem Morgengrauen"]
+  },
+  "fr-FR": {
+    "title": "47 Rōnin : Action au sabre samouraï",
+    "tagline": "Action samouraï 3D : glisse pour trancher",
+    "caps": ["Prends d'assaut le manoir de Kira une nuit de neige", "Glisse pour trancher", "Lame rouge ? Contre-attaque !", "Affronte des sabreurs légendaires", "Ta seule cible : Kira", "Venge ton seigneur avant l'aube"]
+  },
+  "it-IT": {
+    "title": "47 Ronin: Azione con la spada samurai",
+    "tagline": "Azione samurai in 3D: scorri per colpire",
+    "caps": ["Assalta la villa di Kira in una notte di neve", "Scorri per colpire", "Lama rossa? Contrattacca!", "Sfida spadaccini leggendari", "Il tuo unico bersaglio: Kira", "Vendica il tuo signore prima dell'alba"]
+  },
+  "ko-KR": {
+    "title": "47 로닌: 사무라이 검술 액션",
+    "tagline": "손가락으로 그어서 베는 3D 사무라이 액션",
+    "caps": ["눈 내리는 밤, 기라 저택을 습격하라", "손가락으로 그어서 베기", "칼날이 붉게 빛나면 반격하라", "전설의 검객과 일대일 대결", "목표는 오직 기라 한 사람", "새벽이 오기 전에 주군의 원수를 갚아라"]
+  },
+  "zh-TW": {
+    "title": "47浪人：武士刀劍動作",
+    "tagline": "手指一劃即可揮刀的3D武士動作遊戲",
+    "caps": ["雪夜，殺入吉良宅邸", "手指劃過，揮刀斬敵", "刀光泛紅，立即反擊", "與傳奇劍客一對一決鬥", "目標只有吉良一人", "在黎明前為主君復仇"]
+  },
+  "id": {
+    "title": "47 Ronin: Aksi Pedang Samurai",
+    "tagline": "Aksi samurai 3D: geser untuk menebas",
+    "caps": ["Serbu kediaman Kira di malam bersalju", "Geser untuk menebas", "Pedang merah? Serang balik!", "Tantang pendekar pedang legendaris", "Targetmu hanya Kira", "Balaskan dendam tuanmu sebelum fajar"]
+  },
+  "ru-RU": {
+    "title": "47 ронинов: Самурайский меч",
+    "tagline": "3D-экшен о самураях: рубите взмахом пальца",
+    "caps": ["Штурмуйте поместье Киры снежной ночью", "Проведите пальцем — и рубите", "Красный клинок? Контратакуйте!", "Сразитесь с легендарными мечниками", "Ваша единственная цель — Кира", "Отомстите за господина до рассвета"]
+  },
+  "vi": {
+    "title": "47 Ronin: Hành Động Kiếm Samurai",
+    "tagline": "Hành động samurai 3D: vuốt để chém",
+    "caps": ["Đột kích dinh thự Kira trong đêm tuyết", "Vuốt để chém", "Lưỡi kiếm đỏ? Phản đòn ngay!", "Đấu tay đôi với kiếm sĩ huyền thoại", "Mục tiêu duy nhất: Kira", "Báo thù cho chủ nhân trước bình minh"]
+  },
+  "tr-TR": {
+    "title": "47 Ronin: Samuray Kılıç Aksiyonu",
+    "tagline": "3D samuray aksiyonu: kesmek için kaydır",
+    "caps": ["Karlı bir gecede Kira'nın konağına baskın", "Kesmek için kaydır", "Kırmızı kılıç mı? Karşı saldır!", "Efsanevi kılıç ustalarıyla düello", "Tek hedefin: Kira", "Şafaktan önce efendinin intikamını al"]
+  },
+  "th": {
+    "title": "47 โรนิน: แอ็กชันดาบซามูไร",
+    "tagline": "แอ็กชันซามูไร 3D ปัดนิ้วเพื่อฟัน",
+    "caps": ["บุกคฤหาสน์คิระในคืนหิมะตก", "ปัดนิ้วเพื่อฟัน", "ดาบเรืองแดง? สวนกลับ!", "ดวลกับนักดาบในตำนาน", "เป้าหมายเดียวคือคิระ", "ล้างแค้นให้นายก่อนรุ่งสาง"]
+  },
+  "ar": {
+    "title": "47 رونين: أكشن سيوف الساموراي",
+    "tagline": "أكشن ساموراي ثلاثي الأبعاد: اسحب لتضرب",
+    "caps": ["اقتحم قصر كيرا في ليلة ثلجية", "اسحب إصبعك لتضرب بالسيف", "سيف أحمر؟ ردّ الضربة!", "بارز مبارزين أسطوريين", "هدفك الوحيد: كيرا", "انتقم لسيدك قبل الفجر"]
+  }
+}
