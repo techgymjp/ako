@@ -1,8 +1,9 @@
 // Google Play 掲載画像を 15 言語分つくる（Playwright で HTML を描いて撮る）
 //   node scripts/store-images.js [ja-JP,en-US,...]
-// 入力：docs/store/play-src/（ゲーム画面の素材 ja_1〜6.jpg / en_1〜6.jpg、feature-bg.jpg、text.json）
+// 入力：docs/store/play-src/（ゲーム画面の素材 <言語>_1〜6.jpg、feature-bg.jpg、text.json）
+//       ゲーム画面の素材は node scripts/store-capture.js で撮る
 // 出力：docs/store/play/<言語>/screenshots/1.jpg〜6.jpg（1080×1920）、feature-graphic.png（1024×500）
-// ゲームは日本語と英語だけなので、ja-JP は日本語の画面、ほかの言語は英語の画面を使う
+// 各言語の掲載画像には、その言語で表示したゲーム画面を使う
 'use strict';
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -81,7 +82,7 @@ p{margin:20px 0 0;font-weight:800;font-size:24px;color:#e8d3a4;border-top:2px so
     const dir = path.join(OUT, lang, 'screenshots');
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
-    const src = lang === 'ja-JP' ? 'ja' : 'en';
+    const src = lang.startsWith('zh') ? 'zh-TW' : lang.split('-')[0]; // ja-JP → ja、es-419 → es など
     const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
     for (let i = 0; i < t.caps.length; i++) {
       await p.setContent(shotHtml(lang, b64(path.join(SRC, `${src}_${i + 1}.jpg`)), t.caps[i]), { waitUntil: 'networkidle' });

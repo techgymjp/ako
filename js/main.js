@@ -5,7 +5,7 @@ import { Character, setCharacterShadows, loadAssets } from './characters.js';
 import { loadMocap } from './mocap.js';
 import * as TX from './textures.js';
 import { Sfx } from './audio.js';
-import { T, lang, setLang, applyStatic } from './i18n.js';
+import { T, setLang, applyStatic, fontStack, LANGS, lang } from './i18n.js';
 import { EffectComposer } from '../vendor/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from '../vendor/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/addons/postprocessing/UnrealBloomPass.js';
@@ -305,7 +305,7 @@ function drawSlayFx(now) {
     octx.globalAlpha = a;
     octx.fillStyle = '#b3261e'; octx.strokeStyle = '#fff'; octx.lineWidth = 2;
     octx.beginPath(); octx.roundRect(-S / 2, -S / 2, S, S, 6); octx.fill(); octx.stroke();
-    octx.fillStyle = '#fff'; octx.font = `800 ${S * 0.72}px "Shippori Mincho", serif`; octx.textAlign = 'center'; octx.textBaseline = 'middle';
+    octx.fillStyle = '#fff'; octx.font = `800 ${S * 0.72}px ${fontStack()}`; octx.textAlign = 'center'; octx.textBaseline = 'middle';
     octx.fillText('斬', 0, 2);
     octx.restore();
   }
@@ -383,28 +383,28 @@ function railDirSmooth(s, out) {
 // 場面（戦闘・イベント）
 // =====================================================================
 const STOPS = [
-  { wp: 1, title: '前庭', intro: '吉良家の家臣が長屋から飛び出してきた！', tutorial: true, enemies: [
+  { wp: 1, title: 'room.courtyard', intro: 'intro.yard', tutorial: true, enemies: [
     { at: [1082, 450], t: 'r' }, { at: [1040, 525], t: 'r' }, { at: [1022, 458], t: 'r2' },
     { at: [1090, 532], t: 'r', ally: true }, { at: [1048, 432], t: 'r', ally: true }] },
-  { wp: 4, title: '取次の間', enemies: [
+  { wp: 4, title: 'room.reception', enemies: [
     { at: [950, 460], t: 'r2' }, { at: [992, 458], t: 'r' }, { at: [948, 492], t: 'r2', ally: true }] },
-  { wp: 5, title: '槍の間', intro: '槍を構えた家臣が待ち受ける！', enemies: [
+  { wp: 5, title: 'room.spear', intro: 'intro.spear', enemies: [
     { at: [950, 418], t: 's' }, { at: [972, 415], t: 's' }, { at: [992, 420], t: 's', ally: true }] },
-  { wp: 7, title: '広間', enemies: [
+  { wp: 7, title: 'room.hall', enemies: [
     { at: [865, 492], t: 'k' }, { at: [920, 493], t: 'r2' }, { at: [860, 466], t: 'r' }, { at: [928, 462], t: 'r2', ally: true }] },
-  { wp: 8, title: '通り道の間', enemies: [
+  { wp: 8, title: 'room.passage', enemies: [
     { at: [756, 462], t: 'k' }, { at: [760, 490], t: 's' }, { at: [782, 458], t: 'r' }, { at: [836, 490], t: 'r', ally: true }] },
-  { wp: 11, title: '左兵衛居間', intro: '吉良左兵衛の居間。家臣が立ち塞がる！', enemies: [
+  { wp: 11, title: 'room.sahyoe', intro: 'intro.sahyoe', enemies: [
     { at: [668, 497], t: 'k' }, { at: [672, 535], t: 's' }, { at: [690, 540], t: 'r', ally: true }] },
-  { wp: 12, title: '奥の間', intro: '吉良家家老・小林平八郎が立ちはだかる！', enemies: [
-    { at: [545, 510], t: 'b1', name: '小林平八郎' }, { at: [560, 485], t: 'r2' }, { at: [560, 535], t: 'r2' },
+  { wp: 12, title: 'room.inner', intro: 'intro.kobayashi', enemies: [
+    { at: [545, 510], t: 'b1', name: 'name.kobayashi' }, { at: [560, 485], t: 'r2' }, { at: [560, 535], t: 'r2' },
     { at: [640, 540], t: 'r', ally: true }, { at: [645, 490], t: 'r', ally: true }] },
-  { wp: 13, title: '上野介寝所', event: 'futon' },
-  { wp: 14, title: '中の間', intro: '山吉新八郎、見参！', enemies: [
-    { at: [548, 418], t: 'b3', name: '山吉新八郎' }, { at: [560, 408], t: 'k' }, { at: [630, 410], t: 's' }, { at: [650, 426], t: 'r', ally: true }] },
-  { wp: 17, title: '土間', intro: '剣の達人・清水一学が斬りかかる！', enemies: [
-    { at: [456, 416], t: 'b2', name: '清水一学' }, { at: [470, 405], t: 'r2' }, { at: [522, 426], t: 'r', ally: true }] },
-  { wp: 18, title: '炭部屋', event: 'finale', enemies: [
+  { wp: 13, title: 'room.bedroom', event: 'futon' },
+  { wp: 14, title: 'room.middle', intro: 'intro.yamayoshi', enemies: [
+    { at: [548, 418], t: 'b3', name: 'name.yamayoshi' }, { at: [560, 408], t: 'k' }, { at: [630, 410], t: 's' }, { at: [650, 426], t: 'r', ally: true }] },
+  { wp: 17, title: 'room.earth', intro: 'intro.shimizu', enemies: [
+    { at: [456, 416], t: 'b2', name: 'name.shimizu' }, { at: [470, 405], t: 'r2' }, { at: [522, 426], t: 'r', ally: true }] },
+  { wp: 18, title: 'room.charcoal', event: 'finale', enemies: [
     { at: [482, 469], t: 'r2' }, { at: [518, 469], t: 'r2' }] },
 ];
 STOPS.forEach((st) => { st.s = railLen[st.wp]; });
@@ -413,7 +413,7 @@ STOPS.forEach((st) => { st.s = railLen[st.wp]; });
 const ETYPES = {
   r: { outfit: 'retainer', hp: 1, guard: false, speed: 2.6, windup: 1.15 },
   r2: { outfit: 'retainer2', hp: 1, guard: true, speed: 2.5, windup: 1.05, feint: 0.12 },
-  k: { outfit: 'retainer2', hp: 1, guard: true, speed: 2.7, windup: 1.0, feint: 0.3, shift: 1.6, name: '剣客' },
+  k: { outfit: 'retainer2', hp: 1, guard: true, speed: 2.7, windup: 1.0, feint: 0.3, shift: 1.6, name: 'swordsman' },
   s: { outfit: 'retainer', hp: 1, guard: true, speed: 2.2, windup: 1.05, weapon: 'spear', range: 3.0, thrust: true },
   b1: { outfit: 'boss1', hp: 3, guard: true, speed: 2.8, windup: 0.95, boss: true, feint: 0.3, shift: 2.2 },
   b2: { outfit: 'boss2', hp: 4, guard: true, speed: 3.0, windup: 0.85, boss: true, feint: 0.4, shift: 1.5 },
@@ -441,9 +441,9 @@ const GUARD_ANGLES = [0, Math.PI / 2, Math.PI / 4, -Math.PI / 4];
 // =====================================================================
 // 登場人物
 // =====================================================================
-const player = new Character('oishi', { name: '大石内蔵助' });
+const player = new Character('oishi', { name: 'name.oishi' });
 scene.add(player.root);
-const ALLY_NAMES = ['吉田忠左衛門', '堀部安兵衛', '原惣右衛門', '間十次郎', '武林唯七'];
+const ALLY_NAMES = ['name.yoshida', 'name.horibe', 'name.hara', 'name.hazama', 'name.takebayashi'];
 const allies = ALLY_NAMES.map((n, i) => {
   const c = new Character('ronin', { name: n, lantern: i === 0, weapon: i === 3 ? 'spear' : 'katana' });
   scene.add(c.root);
@@ -472,6 +472,7 @@ const hud = { dawn: $('hudDawn'), score: $('hudScore'), allies: $('hudAllies'), 
 let msgTimer = 0;
 function banner(text, sub = '', dur = 2.4) {
   hud.msg.textContent = T(text); hud.sub.textContent = T(sub);
+  hud.msg.classList.toggle('long', hud.msg.textContent.length > 16); // 長い見出しは1行に収まるよう小さくする
   hud.msg.parentElement.classList.remove('show'); void hud.msg.offsetWidth;
   hud.msg.parentElement.classList.add('show');
   msgTimer = dur;
@@ -561,14 +562,14 @@ function woundAlly(al, e) {
   if (al.hp <= 0) {
     al.down = true; al.duel = null;
     al.ch.die('down', 1);
-    banner(lang === 'en' ? `${T(al.name)} is cut down!` : al.name + '、斬られる！', '', 1.8);
+    banner(T('ally.cut', { name: T(al.name) }), '', 1.8);
     // 同志を斬った敵は大石に向かってくる
     e.ally = false; e.duelAlly = null;
     e.slot = new THREE.Vector3().subVectors(e.ch.pos, player.pos).setY(0).normalize().multiplyScalar(1.9).add(player.pos);
     clampToRoom(G.room, e.slot, 0.5);
     e.state = 'approach'; e.t = 0;
   } else {
-    comboText(lang === 'en' ? `${T(al.name)} wounded!` : al.name + '手傷！');
+    comboText(T('ally.wounded', { name: T(al.name) }));
   }
   updateAlliesHud();
 }
@@ -793,7 +794,7 @@ function playerKilled(e) {
   G.redFlash = 1; G.camShake = 0.6; G.slowmo = 0.25;
   Sfx.cut(1); Sfx.gameover(); Sfx.groan();
   player.chestWorld(_v); emitSparks(_v, 30, 0xff2a20, 3);
-  banner('無念……', lang === 'en' ? `Fell to the blade of ${T(e.def.name || '吉良家家臣')}` : `${e.def.name || '吉良家家臣'}の刃に倒れた`, 3);
+  banner('dead.banner', T('dead.by', { name: T(e.def.name || 'name.retainer') }), 3);
   hint('');
   later(0.6, () => { if (canRevive()) offerRevive(); else showResult(false); });
 }
@@ -860,7 +861,7 @@ const swingTimes = [];
 function disorder() {
   if (G.tired > 0) return;
   G.tired = 0.9; G.whiffRow = 0; swingTimes.length = 0;
-  comboText('太刀筋が乱れた！');
+  comboText('msg.formBroke');
   Sfx.clatter();
 }
 
@@ -954,7 +955,7 @@ function doCut(e, dir, speed) {
       Sfx.clang(0.8);
       e.ch.chestWorld(_v2); emitSparks(_v2, 18, 0xffd27a, 4);
       G.camShake = 0.12; G.blocks++;
-      comboText('受け止められた！');
+      comboText('msg.blocked');
     });
     return;
   }
@@ -965,7 +966,7 @@ function doCut(e, dir, speed) {
       Sfx.clang(1);
       e.ch.chestWorld(_v2); emitSparks(_v2, 26, 0xffd27a, 5);
       G.camShake = 0.15; G.blocks++;
-      comboText('弾かれた！');
+      comboText('cut.parried');
       if (e.alive && e.state === 'guard') {
         // 反撃が来る
         startWindup(e); e.feint = false; e.windup = Math.max(0.7, e.ty.windup * 0.75);
@@ -990,16 +991,16 @@ function doCut(e, dir, speed) {
       slayFx(e, dir, combo, dmg === 2);
       const pts = (100 + (dmg === 2 ? 50 : 0) + (e.duelAlly ? 50 : 0)) * combo;
       e.ch.chestWorld(_v2);
-      addScore(pts, combo >= 2 ? '連斬' : e.duelAlly ? '助太刀' : '', _v2);
+      addScore(pts, combo >= 2 ? 'score.multi' : e.duelAlly ? 'score.rescue' : '', _v2);
       G.scoreParts.kill += pts;
-      if (combo >= 2) { comboText(['', '', '二人斬り！', '三人斬り！', '四人斬り！', '五人斬り！'][Math.min(5, combo)]); G.maxCombo = Math.max(G.maxCombo, combo); }
-      else comboText(dmg === 2 ? '剛斬！' : slashName(dir));
+      if (combo >= 2) { comboText(['', '', 'cut.double', 'cut.triple', 'cut.quad', 'cut.five'][Math.min(5, combo)]); G.maxCombo = Math.max(G.maxCombo, combo); }
+      else comboText(dmg === 2 ? 'cut.mighty' : slashName(dir));
     } else {
       Sfx.cut(0.6);
       e.ch.chestWorld(_v2); woundFx(_v2, dir, 0.45);
       // 押し戻される
       e.kb = new THREE.Vector3().subVectors(e.ch.pos, player.pos).setY(0).normalize().multiplyScalar(0.5);
-      comboText(dmg === 2 ? '剛斬！' : '浅い！');
+      comboText(dmg === 2 ? 'cut.mighty' : 'cut.shallow');
       e.state = 'stagger'; e.t = 0;
       e.ch.setGlint(0);
     }
@@ -1023,9 +1024,9 @@ function doCounter(e, dir) {
       e.kb = new THREE.Vector3().subVectors(e.ch.pos, player.pos).setY(0).normalize().multiplyScalar(0.7);
       woundFx(_v2, dir, 0.6);
     }
-    comboText('返し技！');
+    comboText('msg.counter');
     e.ch.chestWorld(_v2);
-    addScore(500, '返し技', _v2);
+    addScore(500, 'score.counter', _v2);
     G.scoreParts.counter += 500;
   });
 }
@@ -1033,11 +1034,11 @@ function doCounter(e, dir) {
 function slashName(dir) {
   const a = Math.atan2(dir.y, dir.x) * 180 / Math.PI;
   const ab = Math.abs(a);
-  if (ab < 25 || ab > 155) return '横一文字';
-  if (a > 65 && a < 115) return '斬り上げ';
-  if (a < -65 && a > -115) return '唐竹割り';
-  if (a > 0) return '逆袈裟';
-  return '袈裟斬り';
+  if (ab < 25 || ab > 155) return 'cut.horizontal';
+  if (a > 65 && a < 115) return 'cut.rising';
+  if (a < -65 && a > -115) return 'cut.cleave';
+  if (a > 0) return 'cut.risingDiag';
+  return 'cut.diagonal';
 }
 
 // ポインタ
@@ -1125,7 +1126,7 @@ function startGame() {
   document.body.classList.add('playing');
   ['title', 'howto', 'result', 'pause', 'revive'].forEach((id) => $(id).classList.remove('show'));
   G.state = 'intro'; G.stateT = 0;
-  banner('元禄十五年十二月十四日', '寅の上刻　本所松坂町・吉良邸', 3.2);
+  banner('open.date', 'open.place', 3.2);
   Sfx.drum(0); Sfx.drum(0.6); Sfx.drum(1.1);
   Sfx.windStart();
 }
@@ -1141,7 +1142,7 @@ function retryStop() {
     G.score = G.snap.score; G.swings = G.snap.swings; G.hits = G.snap.hits; G.scoreParts = { ...G.snap.parts }; G.kills = G.snap.kills; G.counters = G.snap.counters;
     allies.forEach((a, i) => { const sa = G.snap.allies[i]; a.hp = sa.hp; if (a.down && !sa.down) a.ch.revive(); a.down = sa.down; });
   }
-  addScore(-1000, 'やり直し');
+  addScore(-1000, 'score.retry');
   updateAlliesHud();
   player.mode = 'ready'; player.body.rotation.set(0, 0, 0); player.body.position.set(0, 0, 0);
   placeAtRail(Math.max(0, st.s - 4));
@@ -1156,14 +1157,14 @@ function arriveStop(st) {
   G.room = roomAtWorld(player.pos.x, player.pos.z);
   if (st.event === 'futon') {
     G.state = 'event';
-    banner('夜具に手を差し入れる……', 'まだ温かい！ 遠くへは逃げておらぬ、探せ！', 3);
+    banner('bed.touch', 'bed.warm', 3);
     st.eventEnd = 3;
     return;
   }
   if (!st.spawned) spawnStop(st);
   if (st.event === 'finale') {
     G.state = 'event';
-    banner('炭俵の陰に人の気配……', '曲者が潜んでおるぞ！', 2.2);
+    banner('shed.stir', 'shed.hidden', 2.2);
     st.eventEnd = 1.6;
     st.thenFight = true;
     takeSnapshot();
@@ -1178,7 +1179,7 @@ function arriveStop(st) {
   G.attackCD = 1.2;
   if (st.tutorial && !G.tutorialShown) {
     G.tutorialShown = true;
-    hint('敵をなぞるようにフリックして斬れ！\n点線「受」と同じ向きは弾かれる／刀が赤く光ったら先に斬れ');
+    hint('tutorial.hint');
   }
 }
 
@@ -1194,28 +1195,28 @@ function stopCleared(st) {
   G.state = 'walk';
   Sfx.boom(); Sfx.noto();
   const bonus = Math.max(0, Math.round(500 - 25 * (G.playTime - G.stopStartT)));
-  if (bonus) { later(1.0, () => addScore(bonus, '早業')); G.scoreParts.clear += bonus; }
-  later(0.8, () => comboText('制圧！'));
+  if (bonus) { later(1.0, () => addScore(bonus, 'score.speed')); G.scoreParts.clear += bonus; }
+  later(0.8, () => comboText('msg.cleared'));
   G.stopIdx++;
 }
 
 function revealKira() {
   G.state = 'event'; G.stateT = 0;
-  const ch = new Character('kira', { name: '吉良上野介' });
+  const ch = new Character('kira', { name: 'name.kira' });
   const p = P(500, 465);
   ch.setPosition(p.x, p.z);
   ch.setYaw(Math.PI);
   ch.setMode('cower');
   scene.add(ch.root);
   kira = { ch, alive: true, isKira: true, ty: {}, state: 'cower', cutId: -1 };
-  banner('白綾の小袖の老人……', '眉間の古傷――吉良上野介に相違なし！', 3.2);
+  banner('kira.oldman', 'kira.scar', 3.2);
   G.facing = Math.atan2(p.x - player.pos.x, p.z - player.pos.z);
   later(3.3, () => {
     if (G.state !== 'event') return;
     G.state = 'kira';
-    banner('吉良上野介、覚悟！', '亡き殿の無念、今こそ晴らす――', 2.6);
+    banner('kira.prepare', 'kira.avenge', 2.6);
     Sfx.say('吉良上野介、覚悟！', { pitch: 0.5, rate: 1.0 });
-    hint('吉良をフリックで斬れ！');
+    hint('kira.flick');
   });
 }
 
@@ -1235,7 +1236,7 @@ function dawnOver() {
   G.state = 'dead'; G.stateT = 0;
   G.slowmo = 0.5;
   Sfx.gameover();
-  banner('夜が明けた……', '吉良を討ち漏らした', 3.5);
+  banner('dawn.banner', 'dawn.sub', 3.5);
   hint('');
   later(1.2, () => showResult(false, true));
 }
@@ -1251,7 +1252,7 @@ function finishKira() {
   later(1.2, () => Sfx.say('えい、えい、おう！', { pitch: 0.7, rate: 0.9 }));
   Sfx.drum(0.6); Sfx.drum(1.2); Sfx.drum(1.7);
   hint('');
-  banner('本懐成就', '元禄十五年十二月十五日　未明', 4);
+  banner('win.title', 'win.date', 4);
   G.finalBonus = finalBonus();
   later(0.9, () => showResult(true));
 }
@@ -1261,32 +1262,31 @@ function saveRanking(list) { try { localStorage.setItem('ako-rank', JSON.stringi
 
 function showResult(win, dawn = false) {
   const t = G.playTime;
-  const en = lang === 'en';
   const mm = Math.floor(t / 60), ss = Math.floor(t % 60);
-  $('resultTitle').textContent = T(win ? '本懐成就' : '無念');
+  $('resultTitle').textContent = T(win ? 'win.title' : 'dead.title');
   $('resultText').innerHTML = T(win
-    ? '<p>赤穂浪士四十七士は吉良上野介を討ち取り、主君・浅野内匠頭の無念を晴らした。</p><p>一行は雪の江戸の町を、亡君の眠る<b>泉岳寺</b>へと引き揚げていった。</p>'
-    : dawn ? '<p>夜が明けてしまった。吉良上野介を討ち漏らした……。</p>'
-      : '<p>大石内蔵助は敵の刃に倒れた……。</p><p>刀が赤く光った敵を先に斬れ。構えた刀と同じ向きに斬ると弾かれるぞ。</p>')
-    + (!win && !dawn && G.retries >= redoMax() ? (lang === 'en' ? `<p>No retries left (${redoMax()} per raid).</p>` : `<p>やり直しは使い切った（1回の討ち入りで${redoMax()}回まで）。</p>`) : '');
-  const time = en ? `${mm}m ${String(ss).padStart(2, '0')}s` : `${mm}分${String(ss).padStart(2, '0')}秒`;
+    ? 'result.win'
+    : dawn ? 'result.dawn'
+      : 'result.dead')
+    + (!win && !dawn && G.retries >= redoMax() ? T('result.noRetry', { n: redoMax() }) : '');
+  const time = T('fmt.time', { m: mm, s: String(ss).padStart(2, '0') });
   const fb = G.finalBonus || { alive: allies.filter((a) => !a.down).length, allyPts: 0, timePts: 0 };
   const P_ = G.scoreParts;
-  const row = (ja, enL, v) => `<dt>${en ? enL : ja}</dt><dd>${v}</dd>`;
-  let html = row('討ち入り時間', 'Time', time) +
-    row('斬り伏せた敵', 'Enemies cut down', G.kills + (en ? '' : '人')) +
-    row('返し技', 'Counters', G.counters + (en ? '' : '回')) +
-    row('最大連斬', 'Best multi-cut', (G.maxCombo || 1) + (en ? '' : '人')) +
-    row('生還した同志', 'Comrades alive', `${fb.alive} / ${allies.length}`) +
-    row('やり直し', 'Retries', G.retries + (en ? '' : '回'));
-  html += `<dt class="sep">${en ? 'Swordplay' : '剣技'}</dt><dd class="sep">${(P_.kill + P_.counter).toLocaleString()}</dd>` +
-    row('早業', 'Speed', P_.clear.toLocaleString());
-  if (win && fb.accPts !== undefined) html += row(`太刀筋（命中 ${Math.round(fb.acc * 100)}%）`, `Accuracy (${Math.round(fb.acc * 100)}%)`, fb.accPts.toLocaleString());
-  if (win) html += row(fb.alive === allies.length ? '同志（全員生還）' : '同志', fb.alive === allies.length ? 'Comrades (all alive)' : 'Comrades', fb.allyPts.toLocaleString()) +
-    row('夜明けまでの余裕', 'Time to dawn', fb.timePts.toLocaleString());
-  html += `<dt class="total">${en ? 'Score' : '得点'}</dt><dd class="total">${G.score.toLocaleString()}</dd>`;
-  const rank = !win ? '' : G.score >= 17000 ? '天晴れ　義士の鑑' : G.score >= 13000 ? '見事なり' : '本懐を遂げたり';
-  if (win) html += row('評価', 'Rating', T(rank));
+  const row = (key, v, vars) => `<dt>${T(key, vars)}</dt><dd>${v}</dd>`;
+  let html = row('stat.time', time) +
+    row('stat.kills', T('unit.people', { n: G.kills })) +
+    row('stat.counters', T('unit.times', { n: G.counters })) +
+    row('stat.combo', T('unit.people', { n: G.maxCombo || 1 })) +
+    row('stat.allies', `${fb.alive} / ${allies.length}`) +
+    row('stat.retries', T('unit.times', { n: G.retries }));
+  html += `<dt class="sep">${T('stat.skill')}</dt><dd class="sep">${(P_.kill + P_.counter).toLocaleString()}</dd>` +
+    row('stat.speed', P_.clear.toLocaleString());
+  if (win && fb.accPts !== undefined) html += row('stat.acc', fb.accPts.toLocaleString(), { p: Math.round(fb.acc * 100) });
+  if (win) html += row(fb.alive === allies.length ? 'stat.alliesAll' : 'stat.alliesPts', fb.allyPts.toLocaleString()) +
+    row('stat.dawn', fb.timePts.toLocaleString());
+  html += `<dt class="total">${T('stat.score')}</dt><dd class="total">${G.score.toLocaleString()}</dd>`;
+  const rank = !win ? '' : G.score >= 17000 ? 'rank.best' : G.score >= 13000 ? 'rank.good' : 'rank.ok';
+  if (win) html += row('stat.rating', T(rank));
   $('resultStats').innerHTML = html;
 
   // ランキング（この端末に上位10件）
@@ -1300,8 +1300,8 @@ function showResult(win, dawn = false) {
     mine = list.indexOf(entry);
     saveRanking(list);
   }
-  $('ranking').innerHTML = list.length ? `<h3>${en ? 'Ranking (this device)' : 'ランキング（この端末）'}</h3><ol>` + list.slice(0, 5).map((r, i) =>
-    `<li class="${i === mine ? 'me' : ''}"><span>${r.score.toLocaleString()}</span><small>${r.win ? (en ? 'Vengeance' : '本懐') : (en ? 'Dawn' : '夜明け')} · ${Math.floor(r.time / 60)}:${String(r.time % 60).padStart(2, '0')} · ${r.d}</small></li>`).join('') + '</ol>' : '';
+  $('ranking').innerHTML = list.length ? `<h3>${T('rank.title')}</h3><ol>` + list.slice(0, 5).map((r, i) =>
+    `<li class="${i === mine ? 'me' : ''}"><span>${r.score.toLocaleString()}</span><small>${T(r.win ? 'rank.win' : 'rank.dawn')} · ${Math.floor(r.time / 60)}:${String(r.time % 60).padStart(2, '0')} · ${r.d}</small></li>`).join('') + '</ol>' : '';
   // web-only:start
   if ($('retryHere')) $('retryHere').style.display = win || dawn || G.retries >= redoMax() ? 'none' : '';
   // web-only:end
@@ -1372,7 +1372,7 @@ function offerRevive() {
   later(1.6, () => {
     if (G.state !== 'dead') return;
     const left = redoMax() - G.retries;
-    $('reviveText').textContent = lang === 'en' ? `Watch an ad to retry this fight? (${left} left)` : `広告を見て、この戦いからやり直しますか？（残り ${left} 回）`;
+    $('reviveText').textContent = T('revive.text', { n: left });
     $('revive').classList.add('show');
     const t0 = performance.now(), LIMIT = 6000;
     clearInterval(reviveTimer);
@@ -1400,13 +1400,12 @@ $('reviveSkip').onclick = () => closeRevive(false);
 const SHARE_URL = 'https://techgym.jp/column/claude-code-game-ako/';
 async function shareResult() {
   const r = G.lastResult || {};
-  const en = lang === 'en';
-  const head = en ? 'Chushingura: 47 Ronin Raid' : '忠臣蔵 赤穂浪士の討ち入り';
-  const what = r.win ? (en ? 'Vengeance fulfilled!' : '本懐成就！') : r.dawn ? (en ? 'Dawn broke...' : '夜が明けた……') : (en ? 'Fell in battle...' : '無念……');
-  const text = `${head}｜${what} ${en ? 'Score' : '得点'} ${G.score.toLocaleString()}・${en ? `retries ${G.retries}` : `やり直し${G.retries}回`} #忠臣蔵`;
+  const head = T('share.head');
+  const what = T(r.win ? 'share.win' : r.dawn ? 'share.dawn' : 'share.dead');
+  const text = T('share.text', { head, what, score: G.score.toLocaleString(), r: G.retries });
   try {
     const Share = plugin('Share');
-    if (Share) await Share.share({ title: head, text, url: SHARE_URL, dialogTitle: en ? 'Share your result' : '結果をシェア' });
+    if (Share) await Share.share({ title: head, text, url: SHARE_URL, dialogTitle: T('share.dialog') });
     else if (navigator.share) await navigator.share({ title: head, text, url: SHARE_URL });
     else window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SHARE_URL)}`, '_blank', 'noopener');
   } catch (e) { /* 閉じられた */ }
@@ -1450,18 +1449,18 @@ if (window.APP_VERSION && window.APP_VERSION !== 'dev') $('buildInfo').textConte
 if (Ads.available) document.body.classList.add('has-banner');
 Ads.initDone.then(() => { if (Ads.privacyOptionsRequired) $('adPrivacy').hidden = false; });
 $('adPrivacyLink').addEventListener('click', (e) => { e.preventDefault(); Ads.showPrivacyOptions(); });
-const setPrivacyUrl = () => { $('privacyLink').href = lang === 'en' ? 'https://techgym.jp/privacy-policy-en/' : 'https://techgym.jp/privacy-policy/'; };
+const setPrivacyUrl = () => { $('privacyLink').href = T('url.privacy'); };
 setPrivacyUrl();
 
 $('muteBtn').onclick = () => { $('muteBtn').classList.toggle('off', Sfx.toggle()); };
 function showBest() {
   const list = loadRanking();
   const best = list[0];
-  $('bestTime').textContent = best ? (lang === 'en' ? `Best score: ${best.score.toLocaleString()}` : `最高得点：${best.score.toLocaleString()}`) : '';
+  $('bestTime').textContent = best ? T('best', { s: best.score.toLocaleString() }) : '';
 }
 applyStatic();
 showBest();
-$('langBtn').onclick = () => { setLang(lang === 'en' ? 'ja' : 'en'); showBest(); setPrivacyUrl(); };
+$('langSel').onchange = (ev) => { setLang(ev.target.value); showBest(); setPrivacyUrl(); };
 
 // =====================================================================
 // 更新
@@ -1493,7 +1492,7 @@ function update(dt) {
 
   // ---- 主人公の移動 ----
   if (G.state === 'intro') {
-    if (G.stateT > 2.6) { G.state = 'walk'; G.stateT = 0; banner('かかれっ！', '大石内蔵助、表門より討ち入る', 1.8); Sfx.command(); Sfx.say('かかれぇーっ！', { pitch: 0.95, rate: 1.4 }); Sfx.warcry(0.55); Sfx.drum(0.5); Sfx.drum(0.75); }
+    if (G.stateT > 2.6) { G.state = 'walk'; G.stateT = 0; banner('open.charge', 'open.chargeSub', 1.8); Sfx.command(); Sfx.say('かかれぇーっ！', { pitch: 0.95, rate: 1.4 }); Sfx.warcry(0.55); Sfx.drum(0.5); Sfx.drum(0.75); }
   }
   if (G.state === 'walk') {
     const target = st ? st.s : RAIL_TOTAL;
@@ -1533,7 +1532,7 @@ function update(dt) {
   updateTrail(player, player.swinging || (player.mode === 'slash' && player.modeT < player.modeDur * 0.45));
 
   G.room = roomAtWorld(player.pos.x, player.pos.z);
-  const roomName = G.room ? G.room.name : (player.pos.x > 50 ? '表門' : '前庭');
+  const roomName = G.room ? G.room.name : (player.pos.x > 50 ? 'room.gate' : 'room.courtyard');
   if (roomName !== G.lastRoomName) { G.lastRoomName = roomName; hud.loc.textContent = T(roomName); }
   hud.prog.style.width = (100 * G.s / RAIL_TOTAL).toFixed(1) + '%';
 
@@ -1597,7 +1596,7 @@ function update(dt) {
       G.state = 'fight'; G.stateT = 0;
       engageStop(st);
       G.attackCD = 0.6;
-      banner('曲者！', '吉良家の家臣が斬りかかる！', 1.6);
+      banner('shed.intruders', 'shed.attack', 1.6);
       Sfx.say('曲者！', { pitch: 0.8, rate: 1.2 });
     } else if (st.event === 'futon') {
       st.eventEnd = 0;
@@ -1635,9 +1634,9 @@ function updateDawn() {
   if (left !== lastDawnSec && document.body.classList.contains('playing')) {
     lastDawnSec = left;
     const m = Math.floor(left / 60), sec = String(left % 60).padStart(2, '0');
-    hud.dawn.textContent = (lang === 'en' ? 'Dawn in ' : '夜明けまで ') + `${m}:${sec}`;
+    hud.dawn.textContent = T('hud.dawn', { t: `${m}:${sec}` });
     hud.dawn.classList.toggle('urgent', left <= 60);
-    if (left === 60 && !G.dawnShown) { G.dawnShown = true; banner('東の空が白み始めた', '夜明けまで、あと一刻もない！', 2); }
+    if (left === 60 && !G.dawnShown) { G.dawnShown = true; banner('dawn.warn1', 'dawn.warn2', 2); }
   }
 }
 
@@ -1767,8 +1766,8 @@ function drawStrikeArrow(e, sr, r) {
   else arrow(e.strikeDir.x, e.strikeDir.y);                // 敵が斬ってくる向き
   octx.restore();
   if (win) {
-    octx.fillStyle = 'rgba(255,225,120,.98)'; octx.font = `800 ${Math.round(r * 0.75)}px "Shippori Mincho", serif`; octx.textAlign = 'center';
-    octx.fillText(T(e.ty.thrust ? '払え！' : '返せ！'), sr.x, sr.y + r * 2.4);
+    octx.fillStyle = 'rgba(255,225,120,.98)'; octx.font = `800 ${Math.round(r * 0.75)}px ${fontStack()}`; octx.textAlign = 'center';
+    octx.fillText(T(e.ty.thrust ? 'hud.sweep' : 'hud.counter'), sr.x, sr.y + r * 2.4);
   }
 }
 function drawAllyDanger(e) {
@@ -1780,15 +1779,15 @@ function drawAllyDanger(e) {
   sr.x = THREE.MathUtils.clamp(sr.x, 60, innerWidth - 60); sr.y = THREE.MathUtils.clamp(sr.y, 110, innerHeight - 60);
   octx.strokeStyle = `rgba(255,90,60,${0.5 + 0.5 * k})`; octx.lineWidth = 3 + 3 * k;
   octx.beginPath(); octx.arc(sr.x, sr.y, r * (2.4 - 1.2 * k), 0, Math.PI * 2); octx.stroke();
-  octx.fillStyle = '#ffb08a'; octx.font = `800 ${Math.max(14, Math.round(r * 0.6))}px "Shippori Mincho", serif`; octx.textAlign = 'center';
-  octx.fillText(T('助太刀！'), sr.x, sr.y - r * 2.4);
+  octx.fillStyle = '#ffb08a'; octx.font = `800 ${Math.max(14, Math.round(r * 0.6))}px ${fontStack()}`; octx.textAlign = 'center';
+  octx.fillText(T('hud.help'), sr.x, sr.y - r * 2.4);
 }
 function drawPopups(now) {
   for (let i = popups.length - 1; i >= 0; i--) {
     const p = popups[i], age = (now - p.t) / 1000;
     if (age > 1.1) { popups.splice(i, 1); continue; }
     octx.globalAlpha = age < 0.8 ? 1 : 1 - (age - 0.8) / 0.3;
-    octx.font = '800 20px "Shippori Mincho", serif'; octx.textAlign = 'center';
+    octx.font = `800 20px ${fontStack()}`; octx.textAlign = 'center';
     octx.lineWidth = 4; octx.strokeStyle = 'rgba(0,0,0,.7)';
     octx.strokeText(p.text, p.x, p.y - age * 40);
     octx.fillStyle = p.neg ? '#ff8080' : '#ffe08a';
@@ -1822,29 +1821,29 @@ function drawOverlay() {
         octx.beginPath(); octx.moveTo(-r * 1.6, 0); octx.lineTo(r * 1.6, 0); octx.stroke();
         octx.setLineDash([]);
         octx.restore();
-        octx.fillStyle = 'rgba(200,225,255,.85)'; octx.font = `bold ${Math.round(r * 0.5)}px "Shippori Mincho", serif`;
-        octx.textAlign = 'center'; octx.fillText(T('受'), sr.x + r * 1.1, sr.y - r * 1.4);
+        octx.fillStyle = 'rgba(200,225,255,.85)'; octx.font = `bold ${Math.round(r * 0.5)}px ${fontStack()}`;
+        octx.textAlign = 'center'; octx.fillText(T('hud.guard'), sr.x + r * 1.1, sr.y - r * 1.4);
         if (e.shiftFlash > 0 || e.feintFlash > 0) {
-          octx.fillStyle = 'rgba(255,230,160,.95)'; octx.font = `800 ${Math.round(r * 0.55)}px "Shippori Mincho", serif`;
-          octx.fillText(T(e.feintFlash > 0 ? 'フェイント！' : '構え替え'), sr.x, sr.y + r * 2.3);
+          octx.fillStyle = 'rgba(255,230,160,.95)'; octx.font = `800 ${Math.round(r * 0.55)}px ${fontStack()}`;
+          octx.fillText(T(e.feintFlash > 0 ? 'msg.feint' : 'msg.guardShift'), sr.x, sr.y + r * 2.3);
         }
       }
       if (e.state === 'windup' && !e.feint) drawStrikeArrow(e, sr, r);
       if (e.state === 'windup' && !e.feint && e.t < e.windup * DIFF.open) {
         // 振りかぶり始めは隙：普通に斬れば止められる
-        octx.fillStyle = 'rgba(255,255,255,.95)'; octx.font = `800 ${Math.round(r * 0.7)}px "Shippori Mincho", serif`; octx.textAlign = 'center';
-        octx.fillText(T('隙！'), sr.x, sr.y + r * 2.4);
+        octx.fillStyle = 'rgba(255,255,255,.95)'; octx.font = `800 ${Math.round(r * 0.7)}px ${fontStack()}`; octx.textAlign = 'center';
+        octx.fillText(T('hud.open'), sr.x, sr.y + r * 2.4);
       }
       if (e.state === 'windup') {
         const k = Math.min(1, e.t / e.windup);
         octx.strokeStyle = `rgba(255,${80 - 60 * k},${60 - 50 * k},${0.5 + 0.5 * k})`;
         octx.lineWidth = 3 + 3 * k;
         octx.beginPath(); octx.arc(sr.x, sr.y, r * (2.6 - 1.4 * k), 0, Math.PI * 2); octx.stroke();
-        octx.fillStyle = '#ff3b30'; octx.font = `bold ${Math.round(r * 1.1)}px "Shippori Mincho", serif`; octx.textAlign = 'center';
+        octx.fillStyle = '#ff3b30'; octx.font = `bold ${Math.round(r * 1.1)}px ${fontStack()}`; octx.textAlign = 'center';
         octx.fillText('!', sr.x, sr.y - r * 2.2);
       }
       if (e.def.name) {
-        octx.fillStyle = 'rgba(255,240,220,.9)'; octx.font = `bold ${Math.max(12, Math.round(r * 0.45))}px "Shippori Mincho", serif`; octx.textAlign = 'center';
+        octx.fillStyle = 'rgba(255,240,220,.9)'; octx.font = `bold ${Math.max(12, Math.round(r * 0.45))}px ${fontStack()}`; octx.textAlign = 'center';
         octx.fillText(T(e.def.name), sr.x, sr.y - r * 2.9);
         // 体力
         for (let i = 0; i < e.maxHp; i++) {
@@ -1858,8 +1857,8 @@ function drawOverlay() {
       const pulse = 1 + Math.sin(now / 150) * 0.1;
       octx.strokeStyle = 'rgba(255,220,120,.8)'; octx.lineWidth = 2;
       octx.beginPath(); octx.arc(sr.x, sr.y, Math.max(sr.r, 30) * 1.8 * pulse, 0, Math.PI * 2); octx.stroke();
-      octx.fillStyle = 'rgba(255,240,220,.95)'; octx.font = 'bold 18px "Shippori Mincho", serif'; octx.textAlign = 'center';
-      octx.fillText(T('吉良上野介'), sr.x, sr.y - Math.max(sr.r, 30) * 2.3);
+      octx.fillStyle = 'rgba(255,240,220,.95)'; octx.font = `bold 18px ${fontStack()}`; octx.textAlign = 'center';
+      octx.fillText(T('name.kira'), sr.x, sr.y - Math.max(sr.r, 30) * 2.3);
     }
   }
 
@@ -1941,10 +1940,9 @@ frame();
 async function boot() {
   const bar = $('loadBar'), msg = $('loadMsg');
   const step = (p, text) => { bar.style.width = (p * 100).toFixed(0) + '%'; if (text) msg.textContent = text; };
-  const L = (ja, en) => (lang === 'en' ? en : ja);
-  step(0.02, L('文字を読み込み中……', 'Loading fonts...'));
+  step(0.02, T('load.fonts'));
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch (e) { /* 無視 */ }
-  step(0.08, L('着物と刀を読み込み中……', 'Loading costumes and swords...'));
+  step(0.08, T('load.models'));
   try {
     await loadAssets();
     player.dress(); allies.forEach((a) => a.ch.dress());
@@ -1952,7 +1950,7 @@ async function boot() {
   try {
     await loadMocap(['slash_great', 'slash_sweep', 'slash_spin', 'slash_inward', 'hit_impact', 'hit_guard', 'death_walk', 'death_back', 'terrified', 'idle', 'slash_down']);
   } catch (e) { console.warn('mocap load failed', e); }
-  step(0.18, L('屋敷と人物を準備中……', 'Preparing the mansion...'));
+  step(0.18, T('load.mansion'));
   await new Promise((r) => setTimeout(r, 30));
   // 全種類の人物を一度描いて、シェーダーを先にコンパイルしておく
   const warm = ['oishi', 'ronin', 'retainer', 'retainer2', 'boss1', 'boss2', 'boss3', 'kira'].map((t, i) => {
@@ -1965,7 +1963,7 @@ async function boot() {
   woundFx(new THREE.Vector3(0, -50, 0), { x: 1, y: 0 }, 0.2);
   try { renderer.compile(scene, camera); composer.render(); } catch (e) { /* 無視 */ }
   warm.forEach((c) => c.removeFrom(scene));
-  step(0.25, L('音を準備中……', 'Preparing sound...'));
+  step(0.25, T('load.sound'));
   await Sfx.preload((p) => step(0.25 + p * 0.75));
   step(1);
   await new Promise((r) => setTimeout(r, 150));
@@ -1991,5 +1989,5 @@ function testSwipe(x0, y0, x1, y1, ms = 90) {
   }
   onUp();
 }
-window.__ako = { DIFF, swipe: testSwipe, screenOf: (v) => screenOf(v), renderer, fx: () => ({ strokes: strokes.length, stamps: stamps.length }), sim, G, STOPS, enemies: () => enemies, player, startGame, retryStop, camera, kira: () => kira, RAIL_TOTAL };
+window.__ako = { DIFF, popups, swipe: testSwipe, screenOf: (v) => screenOf(v), renderer, fx: () => ({ strokes: strokes.length, stamps: stamps.length }), sim, G, STOPS, enemies: () => enemies, player, startGame, retryStop, camera, kira: () => kira, RAIL_TOTAL };
 // web-only:end

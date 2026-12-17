@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05070d;overflow:hidden;color:var(--paper);
-  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-family:var(--font,"Shippori Mincho"),"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 #game,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
 #fx{pointer-events:none;z-index:2}
@@ -17,10 +17,11 @@ body.playing #hud{display:block}
   text-shadow:0 2px 6px #000}
 .prog{width:160px;height:4px;background:rgba(255,255,255,.18);margin-top:6px}
 #hudProg{height:100%;width:0;background:var(--red);box-shadow:0 0 6px var(--red);transition:width .3s}
-.banner{position:absolute;left:0;right:0;top:18%;text-align:center;opacity:0;transition:opacity .4s}
+.banner{position:absolute;left:0;right:0;top:18%;padding:0 14px;text-align:center;opacity:0;transition:opacity .4s}
 .banner.show{opacity:1}
 #hudMsg{font-size:clamp(28px,6vw,52px);font-weight:800;letter-spacing:.2em;color:#fff;
   text-shadow:0 0 18px rgba(179,38,30,.9),0 3px 0 #000}
+#hudMsg.long{font-size:clamp(22px,5vw,40px);letter-spacing:.04em}
 #hudSub{margin-top:6px;font-size:clamp(14px,2.6vw,20px);color:#e8dcc4;text-shadow:0 2px 6px #000}
 #hudCombo{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:clamp(26px,5vw,44px);font-weight:800;
   color:#fff;text-shadow:0 0 12px #e33,0 3px 0 #000;opacity:0;transform:scale(.6)}
@@ -42,11 +43,11 @@ body.playing #hud{display:block}
 h1{font-weight:800;font-size:clamp(26px,6vw,46px);margin:0 0 18px;line-height:1.2;letter-spacing:.08em}
 h1 span{display:block;font-size:1.7em;color:#fff;text-shadow:0 0 18px rgba(179,38,30,.8),3px 3px 0 var(--red)}
 h2{font-size:clamp(28px,6vw,44px);margin:0 0 14px;letter-spacing:.2em}
-.story{text-align:left;line-height:1.9;font-size:15px;background:rgba(0,0,0,.4);
-  border-left:3px solid var(--red);padding:10px 16px;margin:0 0 16px}
+.story{text-align:start;line-height:1.9;font-size:15px;background:rgba(0,0,0,.4);
+  border-inline-start:3px solid var(--red);padding:10px 16px;margin:0 0 16px}
 .story p{margin:.3em 0}
 .story b{color:var(--gold)}
-.howto{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;text-align:left;font-size:13px;margin:0 0 20px}
+.howto{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;text-align:start;font-size:13px;margin:0 0 20px}
 .howto div{display:flex;flex-direction:column;border-bottom:1px dashed rgba(255,255,255,.15);padding-bottom:4px}
 .howto b{color:var(--gold);font-size:12px}
 .howto em{color:#ff8a7a;font-style:normal;font-weight:800}
@@ -57,12 +58,12 @@ h2{font-size:clamp(28px,6vw,44px);margin:0 0 14px;letter-spacing:.2em}
 .btn.ghost{background:transparent;box-shadow:none;border-color:rgba(255,255,255,.5)}
 .btn:hover{filter:brightness(1.15)}
 .lead{font-size:clamp(15px,3.6vw,19px);line-height:1.9;margin:0 0 26px;color:#e8dcc4;text-shadow:0 2px 6px #000}
-h3{font-size:15px;letter-spacing:.3em;color:var(--gold);text-align:left;margin:14px 0 6px}
+h3{font-size:15px;letter-spacing:.3em;color:var(--gold);text-align:start;margin:14px 0 6px}
 .btn.small{font-size:15px;padding:8px 22px 8px 28px;margin-top:14px}
 .best{color:#9fb0c8;font-size:13px;min-height:1em}
 .stats{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:center;margin:0 0 20px;font-size:16px}
-.stats dt{color:#9fb0c8;text-align:right}
-.stats dd{margin:0;text-align:left;color:#fff;font-weight:800}
+.stats dt{color:#9fb0c8;text-align:end}
+.stats dd{margin:0;text-align:start;color:#fff;font-weight:800}
 
 #pauseBtn,#muteBtn{position:fixed;top:10px;z-index:15;width:36px;height:36px;border-radius:6px;
   background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:14px;display:none;cursor:pointer}
@@ -71,12 +72,17 @@ h3{font-size:15px;letter-spacing:.3em;color:var(--gold);text-align:left;margin:1
 body.playing #pauseBtn,body.playing #muteBtn{display:block}
 #muteBtn.off{opacity:.4;text-decoration:line-through}
 
-.lang{margin-top:18px;background:none;border:1px solid rgba(255,255,255,.35);color:#cdd6e4;font-family:inherit;font-size:13px;padding:6px 16px;cursor:pointer;border-radius:3px}
+.lang{margin-top:18px;background:rgba(5,7,13,.6);border:1px solid rgba(255,255,255,.35);color:#cdd6e4;font-family:inherit;font-size:14px;padding:6px 12px;cursor:pointer;border-radius:3px;max-width:80vw}
+.lang option{background:#0b0f18;color:#efe7d4}
 body.en h1{letter-spacing:.02em}
 body.en h1 span{font-size:1.25em}
 body.en .btn{letter-spacing:.12em;padding:12px 30px}
 body.en #hudMsg{letter-spacing:.06em}
 body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
+/* scripts where tracking breaks shaping or reads badly */
+body.lang-ar *,body.lang-th *{letter-spacing:0!important}
+body.lang-ko .btn,body.lang-zh-TW .btn{letter-spacing:.2em}
+body.lang-ar input,body.lang-ar select{direction:rtl}
 
 #loading{background:#05070d}
 .loadTitle{font-size:44px;font-weight:800;margin:0 0 18px;color:#fff;text-shadow:3px 3px 0 var(--red);letter-spacing:.2em}
@@ -86,8 +92,8 @@ body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
 
 /* 遊び方：大きな字で4項目 */
 .howLead{font-size:clamp(18px,4.6vw,22px);margin:0 0 18px;color:#e8dcc4}
-.steps{display:flex;flex-direction:column;gap:12px;margin:0 0 14px;text-align:left}
-.step{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.45);border-left:4px solid var(--red);padding:12px 14px}
+.steps{display:flex;flex-direction:column;gap:12px;margin:0 0 14px;text-align:start}
+.step{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.45);border-inline-start:4px solid var(--red);padding:12px 14px}
 .step i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;
   font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff inset}
 .step b{display:block;font-size:clamp(19px,5vw,23px);color:#fff;margin-bottom:2px}
@@ -99,7 +105,7 @@ body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
   text-shadow:0 2px 6px #000;color:#e8dcc4;white-space:nowrap}
 #hudDawn.urgent{color:#ff8a7a;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.45}}
-.scorebox{position:absolute;right:12px;top:54px;text-align:right}
+.scorebox{position:absolute;right:12px;top:54px;text-align:end}
 #hudScore{font-size:22px;font-weight:800;color:#ffe08a;text-shadow:0 2px 6px #000}
 #hudScore.bump{animation:bump .3s ease-out}
 @keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
@@ -110,11 +116,11 @@ body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
 @media (max-width:520px){#hudDawn{top:56px;font-size:14px}.scorebox{top:50px}}
 .stats dt.sep,.stats dd.sep{margin-top:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:6px}
 .stats dt.total,.stats dd.total{font-size:22px;color:#ffe08a;margin-top:6px}
-#ranking{margin:0 auto 18px;max-width:340px;text-align:left}
+#ranking{margin:0 auto 18px;max-width:340px;text-align:start}
 #ranking h3{text-align:center}
-#ranking ol{margin:0;padding-left:1.6em}
+#ranking ol{margin:0;padding-inline-start:1.6em}
 #ranking li{padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
-#ranking li span{font-weight:800;margin-right:8px}
+#ranking li span{font-weight:800;margin-inline-end:8px}
 #ranking li small{color:#9fb0c8}
 #ranking li.me{color:#ffe08a}
 
@@ -123,7 +129,7 @@ body.en .loc,body.en h3,body.en .sub{letter-spacing:.06em}
 
 .legal{font-size:12px;color:#8090a8;margin-top:14px}
 .legal a{color:#9fb0c8}
-#buildInfo{margin-left:8px;opacity:.7}
+#buildInfo{margin-inline-start:8px;opacity:.7}
 #revive .bar{margin:14px auto;max-width:240px}
 #reviveBar{height:100%;width:100%;background:var(--red);transition:width .1s linear}
 /* 横向きの低い画面でもはみ出さないように */
