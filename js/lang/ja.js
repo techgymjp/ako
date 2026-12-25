@@ -134,7 +134,7 @@ export default {
     "share.win": "本懐成就！",
     "share.dawn": "夜が明けた……",
     "share.dead": "無念……",
-    "share.text": "{head}｜{what} 得点 {score}・やり直し{r}回 #忠臣蔵",
+    "share.text": "{head}｜{what} 得点 {score}・やり直し{r}回 #忠臣蔵 #techgym",
     "share.dialog": "結果をシェア",
     "url.privacy": "https://techgym.jp/privacy-policy/",
     "best": "最高得点：{s}",

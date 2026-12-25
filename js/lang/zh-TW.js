@@ -134,7 +134,7 @@ export default {
     "share.win": "復仇成功！",
     "share.dawn": "天亮了……",
     "share.dead": "倒下了……",
-    "share.text": "{head}｜{what} 分數{score}，重來{r}次 #47Ronin",
+    "share.text": "{head}｜{what} 分數{score}，重來{r}次 #47Ronin #techgym",
     "share.dialog": "分享結果",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "最佳紀錄：{s}",

@@ -1397,7 +1397,7 @@ $('reviveBtn').onclick = () => closeRevive(true);
 $('reviveSkip').onclick = () => closeRevive(false);
 
 // シェア（アプリでは Android の共有メニュー、Web 版では端末の共有機能。なければ X の投稿画面）
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-ako/';
+const SHARE_URL = 'https://techgymjp.github.io/ako/'; // シェアで共有するのは Web 版（GitHub Pages）
 async function shareResult() {
   const r = G.lastResult || {};
   const head = T('share.head');

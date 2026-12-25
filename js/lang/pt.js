@@ -134,7 +134,7 @@ export default {
     "share.win": "Vingança cumprida!",
     "share.dawn": "Amanheceu...",
     "share.dead": "Derrotado...",
-    "share.text": "{head} | {what} Pontuação {score}, tentativas {r} #47Ronin",
+    "share.text": "{head} | {what} Pontuação {score}, tentativas {r} #47Ronin #techgym",
     "share.dialog": "Compartilhar resultado",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Melhor pontuação: {s}",

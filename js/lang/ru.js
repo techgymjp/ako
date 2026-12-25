@@ -134,7 +134,7 @@ export default {
     "share.win": "Месть свершилась!",
     "share.dawn": "Настал рассвет...",
     "share.dead": "Повержен...",
-    "share.text": "{head} | {what} Очки {score}, повторы {r} #47Ronin",
+    "share.text": "{head} | {what} Очки {score}, повторы {r} #47Ronin #techgym",
     "share.dialog": "Поделиться результатом",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Рекорд: {s}",

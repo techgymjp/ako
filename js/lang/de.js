@@ -134,7 +134,7 @@ export default {
     "share.win": "Rache vollbracht!",
     "share.dawn": "Der Morgen graut...",
     "share.dead": "Besiegt...",
-    "share.text": "{head} | {what} Punkte {score}, Versuche {r} #47Ronin",
+    "share.text": "{head} | {what} Punkte {score}, Versuche {r} #47Ronin #techgym",
     "share.dialog": "Ergebnis teilen",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Bestwert: {s}",

@@ -134,7 +134,7 @@ export default {
     "share.win": "Báo thù thành công!",
     "share.dawn": "Trời đã sáng...",
     "share.dead": "Gục ngã...",
-    "share.text": "{head} | {what} Điểm {score}, thử lại {r} #47Ronin",
+    "share.text": "{head} | {what} Điểm {score}, thử lại {r} #47Ronin #techgym",
     "share.dialog": "Chia sẻ kết quả",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Kỷ lục: {s}",

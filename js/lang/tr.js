@@ -134,7 +134,7 @@ export default {
     "share.win": "İntikam alındı!",
     "share.dawn": "Şafak söktü...",
     "share.dead": "Düştün...",
-    "share.text": "{head} | {what} Puan {score}, yeniden deneme {r} #47Ronin",
+    "share.text": "{head} | {what} Puan {score}, yeniden deneme {r} #47Ronin #techgym",
     "share.dialog": "Sonucu paylaş",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Rekor: {s}",

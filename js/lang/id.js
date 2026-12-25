@@ -134,7 +134,7 @@ export default {
     "share.win": "Dendam terbalas!",
     "share.dawn": "Fajar telah tiba...",
     "share.dead": "Tumbang...",
-    "share.text": "{head} | {what} Skor {score}, ulangan {r} #47Ronin",
+    "share.text": "{head} | {what} Skor {score}, ulangan {r} #47Ronin #techgym",
     "share.dialog": "Bagikan hasil",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "Rekor: {s}",

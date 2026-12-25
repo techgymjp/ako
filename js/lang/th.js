@@ -134,7 +134,7 @@ export default {
     "share.win": "ล้างแค้นสำเร็จ!",
     "share.dawn": "ฟ้าสางแล้ว...",
     "share.dead": "พ่ายแพ้...",
-    "share.text": "{head} | {what} คะแนน {score} ลองใหม่ {r} ครั้ง #47Ronin",
+    "share.text": "{head} | {what} คะแนน {score} ลองใหม่ {r} ครั้ง #47Ronin #techgym",
     "share.dialog": "แชร์ผลลัพธ์",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "สถิติสูงสุด: {s}",

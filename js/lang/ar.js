@@ -134,7 +134,7 @@ export default {
     "share.win": "تحقّق الثأر!",
     "share.dawn": "طلع الفجر...",
     "share.dead": "سقطت...",
-    "share.text": "{head} | {what} النقاط {score}، الإعادات {r} #47Ronin",
+    "share.text": "{head} | {what} النقاط {score}، الإعادات {r} #47Ronin #techgym",
     "share.dialog": "مشاركة النتيجة",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "أفضل نتيجة: {s}",

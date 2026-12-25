@@ -134,7 +134,7 @@ export default {
     "share.win": "복수 완수!",
     "share.dawn": "날이 밝았다...",
     "share.dead": "쓰러졌다...",
-    "share.text": "{head} | {what} 점수 {score}, 재도전 {r}회 #47Ronin",
+    "share.text": "{head} | {what} 점수 {score}, 재도전 {r}회 #47Ronin #techgym",
     "share.dialog": "결과 공유",
     "url.privacy": "https://techgym.jp/privacy-policy-en/",
     "best": "최고 기록: {s}",
