@@ -142,7 +142,7 @@ window.Ads = (() => {
   }
 
   // ---------- バナー ----------
-  // プレイの邪魔にならないよう、タイトル・遊び方・一時停止・結果の画面の下中央にだけ出す（プレイ中は隠す）
+  // 出す画面は main.js の syncBanner が決める（結果の画面の下中央だけ。プレイ中は隠す）
   const banner = { want: false, state: 'none', busy: false }; // state: none | shown | hidden
   function setBanner(want) {
     if (banner.want === want) return;

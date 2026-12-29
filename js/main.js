@@ -1126,6 +1126,7 @@ function startGame() {
   document.body.classList.add('playing');
   ['title', 'howto', 'result', 'pause', 'revive'].forEach((id) => $(id).classList.remove('show'));
   G.state = 'intro'; G.stateT = 0;
+  syncBanner(); // プレイ中はバナーを出さない
   banner('open.date', 'open.place', 3.2);
   Sfx.drum(0); Sfx.drum(0.6); Sfx.drum(1.1);
   Sfx.windStart();
@@ -1147,7 +1148,7 @@ function retryStop() {
   player.mode = 'ready'; player.body.rotation.set(0, 0, 0); player.body.position.set(0, 0, 0);
   placeAtRail(Math.max(0, st.s - 4));
   G.slowmo = 1; G.redFlash = 0; G.attackCD = 1;
-  $('result').classList.remove('show'); $('revive').classList.remove('show');
+  $('result').classList.remove('show'); $('revive').classList.remove('show'); syncBanner();
   G.state = 'walk'; G.stateT = 0;
   st.done = false;
 }
@@ -1321,12 +1322,11 @@ function pauseGame() {
   G.prevState = G.state; G.state = 'paused'; $('pause').classList.add('show');
   syncBanner();
 }
-// ポーズからの再開（アプリでは全画面広告を挟む）
+// ポーズからの再開
 async function resumeGame() {
   if (G.state !== 'paused') return;
   $('pause').classList.remove('show');
   syncBanner();
-  await Ads.showInterstitial(3000);
   G.state = G.prevState;
 }
 
@@ -1338,9 +1338,9 @@ window.GameAudio = {
   resume() { try { if (Sfx.ctx && !document.hidden) Sfx.ctx.resume(); } catch (e) { /* 無視 */ } },
 };
 
-// バナー：トップ・遊び方・一時停止・結果の画面だけ（プレイ中は出さない）
+// バナー：結果の画面だけ（得点・ランキングなど中身のある画面。トップ・遊び方・一時停止・プレイ中には出さない）
 function syncBanner() {
-  const on = ['title', 'howto', 'pause', 'result'].some((id) => $(id).classList.contains('show')) && !$('loading').classList.contains('show');
+  const on = $('result').classList.contains('show') && !$('loading').classList.contains('show');
   Ads.setBanner(on);
 }
 
@@ -1359,8 +1359,18 @@ function goTitle() {
   showBest();
   syncBanner();
 }
-// 画面を切り替える前に全画面広告を出す
-const withAd = (fn) => async () => { Ads.setBanner(false); await Ads.showInterstitial(3000); fn(); };
+// 全画面広告は、1 回の討ち入りが終わって結果画面から次へ進むときだけ出す（自然な区切り）。
+// 起動直後・遊び方・一時停止では出さない。前の広告（リワード広告を含む）から AD_GAP 秒たっていなければ出さない
+const AD_GAP = 180;
+let lastAdAt = performance.now(); // 起動直後も間を空ける
+const afterGame = (fn) => async () => {
+  if ((performance.now() - lastAdAt) / 1000 >= AD_GAP && Ads.available) {
+    Ads.setBanner(false);
+    await Ads.showInterstitial(3000);
+    lastAdAt = performance.now();
+  }
+  fn();
+};
 
 // リワード広告：斬られたら、広告を見てこの戦いからやり直せる（1 回の討ち入りで 5 回まで）
 // やり直せる回数：アプリは広告を見れば多めに
@@ -1389,6 +1399,7 @@ async function closeRevive(watch) {
   $('revive').classList.remove('show');
   if (watch) {
     const r = await Ads.showRewarded();
+    if (r !== 'unavailable') lastAdAt = performance.now();
     if (r === 'rewarded') { retryStop(); return; }
   }
   showResult(false);
@@ -1411,19 +1422,19 @@ async function shareResult() {
   } catch (e) { /* 閉じられた */ }
 }
 
-$('startBtn').onclick = withAd(startGame);
-$('howtoStart').onclick = withAd(startGame);
+$('startBtn').onclick = startGame;
+$('howtoStart').onclick = startGame;
 $('howtoBtn').onclick = () => { $('title').classList.remove('show'); $('howto').classList.add('show'); syncBanner(); };
-$('howtoBack').onclick = withAd(goTitle);
+$('howtoBack').onclick = goTitle;
 addEventListener('pointerdown', () => { Sfx.init(); if (G.state === 'title') Sfx.music('title'); }, { once: true });
-$('retryBtn').onclick = withAd(startGame);
+$('retryBtn').onclick = afterGame(startGame);
 // web-only:start
 if ($('retryHere')) $('retryHere').onclick = retryStop;
 // web-only:end
-$('resultTop').onclick = withAd(goTitle);
+$('resultTop').onclick = afterGame(goTitle);
 $('shareBtn').onclick = shareResult;
 $('resumeBtn').onclick = resumeGame;
-$('pauseTop').onclick = withAd(goTitle);
+$('pauseTop').onclick = goTitle;
 $('pauseBtn').onclick = togglePause;
 
 // 戻るボタン：プレイ中はポーズ、ポーズ中は再開、遊び方はトップへ、トップと結果画面ではアプリを終了
@@ -1431,7 +1442,7 @@ if (plugin('App')) {
   plugin('App').addListener('backButton', () => {
     if (Ads.showing) return;
     if ($('revive').classList.contains('show')) { closeRevive(false); return; }
-    if ($('howto').classList.contains('show')) { withAd(goTitle)(); return; }
+    if ($('howto').classList.contains('show')) { goTitle(); return; }
     if (G.state === 'paused') { resumeGame(); return; }
     if (['intro', 'walk', 'fight', 'event', 'kira'].includes(G.state)) { pauseGame(); return; }
     if ($('title').classList.contains('show') || $('result').classList.contains('show')) plugin('App').exitApp();
